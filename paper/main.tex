@@ -1,0 +1,400 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+\newcommand{\code}[1]{\texttt{\small\nolinkurl{#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Erd\H{o}s Problem \#142 --- Battlespace Campaign v62.0]{%
+  Behrend $4c$ Reclamation, Complete Tier-5 and Tier-6 Rankin Sweeps ($k = 14\dots 64$),
+  Universal Paley Independence to $p \le 257$, Exact 2D Corners $c_2(\mathbb{Z}/6\mathbb{Z}) = 15$,
+  and Unconditional Zero-Mathlib Structural Kernels in Lean~4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+
+\date{December 22, 2026}
+
+\subjclass[2020]{Primary 11B25, 11B30; Secondary 05D10, 68V20}
+\keywords{Erd\H{o}s Problem 142, Behrend construction, Rankin lower bounds,
+Paley graphs, corners theorem, Gowers uniformity norms, box norms, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+We present \emph{Battlespace Campaign v62.0}, a standalone zero-Mathlib Lean~4.36.0
+formalization and zero-float rational certification suite addressing concrete lower-bound,
+finite-extremal, and unconditional structural frontiers surrounding Erd\H{o}s Problem~\#142.
+All seven Lean~4 modules compile with \texttt{autoImplicit = false}, \texttt{warningAsError = true},
+zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero custom axioms,
+\texttt{\#print axioms} strictly inside \texttt{[propext, Classical.choice, Quot.sound]},
+and independent \texttt{leanchecker --fresh} re-verification.
+
+Our headline results are:
+\begin{enumerate}
+  \item \textbf{Behrend $4c$ Reclamation:} Tightening verified profile constants on a
+        $65{,}536$-bin exact integer dynamic-programming certificate yields the tower rate
+        $\mu = 5805185281049/10^{13}$, strictly surpassing Zach Lewis's bound
+        ($0.580518528100$) and certifying in the Lean~4 kernel that
+        $C_{4c} < 2.505331884318$, strictly below $2.505331884336507$
+        (complemented by Campaign~v61's $C_{4c} < 2.505331884313$).
+  \item \textbf{Complete $32/32$ Tier-6 Rankin Sweep ($k = 33\dots 64$):} Five tightened
+        Stage-2 lifts ($k = 44, 48, 52, 56, 62$) yield $21$ new world records
+        $C_{44}\dots C_{64}$ strictly improving \texttt{tier-six-lifts}, completing a
+        $32/32$ sweep of Tier~6 when combined with Campaign~v59 ($k = 33\dots 43$).
+  \item \textbf{Complete $16/16$ Tier-5 Sweep and $51/51$ Consecutive Sweep ($k = 14\dots 64$):}
+        Five new Stage-2 $D_2$ ($m=5$) lifts ($k = 14, 17, 18, 19, 21$), five new Stage-3
+        $D_4$ ($m=3$) lifts ($k = 14, 15, 16, 20, 21$), twelve $D_8$-mixed duals at $k=26$,
+        and true-sign shifted-endpoint Stage-4 octic lifts at $k = 26$ ($\rho_8 = 127/10125$)
+        and $k = 27$ ($\rho_8 = 1561/121500$) produce $10$ new Tier-4/5 records plus $6$
+        upgrades to v59---all $100\%$ verified inside the Lean~4 kernel---closing $k = 26$ for the first time and improving $14$ Tier-4/5 lengths
+        ($k = 14, 16\dots 23, 27\dots 31$) over both Zach Lewis and Campaigns~v60/v61;
+        combined with Campaign~v60 ($k = 8$) and Campaign~v61 ($C_{32} < 8.919107$),
+        this brings our cumulative coverage to $57/62$ lengths in $k = 3\dots 64$
+        (with only $k = 9\dots 13$ remaining with Zach Lewis).
+  \item \textbf{Universal Exact Finite Extremals:} Machine-checked universal proofs of
+        Paley square-difference-free independence $r_{\mathrm{sq}}(\mathbb{Z}/p\mathbb{Z}) = \alpha(P_p)$
+        for all $15$ new primes $p \equiv 1 \pmod 4$ with $97 \le p \le 257$ (extending v59 to
+        all $25$ such primes $p \le 257$), universal exact 2D corners
+        $c_2(\mathbb{Z}/6\mathbb{Z}) = 15$ via a proved-sound $1{,}997$-node row-mask search,
+        and $c_2(\mathbb{Z}/7\mathbb{Z}) \ge 20$.
+  \item \textbf{Unconditional All-$N$ Structural Kernels:} Machine-checked all-$N$ proofs of
+        3D box-norm $\square^3$ octic Cauchy--Schwarz control ($S^8 \le N^{18}\square^3(F)$),
+        the 3D corners to 4-AP projection bridge, $\mathbb{F}_2^n$ Walsh orthogonality and
+        Parseval, Croot--Sisask $L^{2m}$ spectral energy, Chang dissociated-set energy, $U^3$
+        derivative spectral identity and quadratic-phase invariance, cubic depolarization
+        ($\Delta^3 = 6ah_1h_2h_3$, $\Delta^4 = 0$), $U^4 \ge 0$, composite-torsion coset
+        transfer ($\mathbb{Z}/9\mathbb{Z}$, $\mathbb{Z}/(4m)\mathbb{Z}$), 3-AP saturation
+        ($N \le |A| + 3|A|^2$), Cameron--Erd\H{o}s sum-free families, and universal
+        SOS4/SOS6 PSD factorizations.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\small
+\textbf{ORCID:} \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648} \\
+\textbf{Repository:} \url{https://github.com/0thernes/erdos-142-battlespace-campaign-v62}
+\end{center}
+
+\section{Introduction and Honest Scope Boundaries}
+
+Erd\H{o}s Problem~\#142 asks for the exact asymptotic decay of $r_k(N)$, the maximum size of a
+subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP),
+specifically whether $r_k(N) = o(N/\log N)$ holds for every $k \ge 3$ (which would settle the
+Erd\H{o}s--Tur\'an conjecture on arithmetic progressions in sets of divergent reciprocal sum).
+
+\begin{remark}[Honest Verification Boundaries]
+Nothing in this monograph solves Erd\H{o}s Problem~\#142, closes the Kelley--Meka / Bloom--Sisask
+3-AP upper-bound frontier ($M_{01}$), improves Green--Tao or Leng--Sah--Sawhney $k$-AP upper bounds
+($M_{03}, M_{04}$), improves Green--Sawhney prime-difference bounds ($M_{06}$), or settles asymptotic
+cap-set, van der Waerden, or Furstenberg--S\'ark\"ozy walls ($M_{29}, M_{35}, M_{40}$).
+Every claim below is strictly separated into:
+\begin{itemize}
+  \item \emph{Pure-kernel Lean~4 theorems} (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide},
+        re-checked by \texttt{leanchecker --fresh});
+  \item \emph{Zero-float exact rational Python certificates} (AST-audited for zero floating-point
+        literals, zero \texttt{float()} calls, and zero \texttt{/} operators); and
+  \item \emph{Pinned upstream analytic reductions}, where we explicitly credit Zach Lewis's
+        \code{two-regime-tower}, \code{tower-interpolation}, \code{higher-k-lifts}, and
+        \code{tier-six-lifts} repositories.
+\end{itemize}
+\end{remark}
+
+\section{Exact Zero-Float Rational Logarithms (\texttt{CampaignV62.RatLog})}
+
+To verify exponential Behrend and Rankin lower-bound constants completely inside Lean~4's kernel
+without Mathlib or floating-point arithmetic, Module~1 defines exact positive-denominator rationals
+\texttt{QRat} equipped with a structural-recursion Euclidean GCD \texttt{gcdFuel} (avoiding
+well-founded \texttt{Acc.rec} overhead in kernel reduction) and proves exact rational reduction
+fidelity (\texttt{mkRed\_eqv}) together with the integer-scaled geometric-tail identity:
+
+\begin{theorem}[Geometric-Tail Domination, \texttt{QRat.geom\_tail\_nat\_bound}]
+For all natural numbers $a < b$ and $m \ge 0$,
+\[
+  (b^2 - a^2) \sum_{j=0}^{m-1} a^{2j} b^{2(m-1-j)} \le b^{2m}.
+\]
+\end{theorem}
+
+Using dyadic range reduction $r = 2^m u$ with $u \in [2/3, 4/3]$ and $t = (u-1)/(u+1) \in [-1/5, 1/7]$,
+the alternating $\operatorname{atanh}$ series yields certified rational upper and lower brackets
+\texttt{log2Hi K} and \texttt{log2Lo K} achieving $< 10^{-14}$ error at $K = 7$ and $< 10^{-10}$ error at $K = 5$.
+
+\section{Behrend \texorpdfstring{$4c$}{4c} Reclamation (\texttt{Behrend4cAndTier6Sweep})}
+
+Following Elkin, Green--Wolf, and Zach Lewis's two-regime tower framework
+(pinned \code{two-regime-tower} SHA-256 \texttt{84c664f2...} and
+\code{cached_profile.json} SHA-256 \texttt{911e5b8f...}), the Behrend 3-AP
+lower-bound constant satisfies $C_{4c}^2 = 8 \log_2(1/\mu)$.
+Tightening the rational parameters inside every inequality of
+\code{coefficient_checks} and \code{marked_checks} gives
+\[
+  C = \frac{6037}{15625},\quad
+  D = \frac{65643}{10^6},\quad
+  E = \frac{309}{10^8},\quad
+  \mathrm{GAP} = \frac{2785}{10^{14}},\quad
+  C_0 = \frac{24298}{10^5},\quad
+  C_1 = \frac{19625}{10^5},
+\]
+and refining the piecewise-constant dynamic-programming grid to $\mathrm{mult} = 16$
+($\mathrm{RATE} = 24576$, $\mathrm{COUNT} = 32768$, $65{,}536$ exact integer heights archived in
+\texttt{data/c4c\_v62\_cert.json.gz}) passes \texttt{check\_vector} in exact \texttt{Fraction}
+arithmetic at
+\[
+  \mu_{\mathrm{v62}} = \frac{5805185281049}{10^{13}} = 0.5805185281049
+  > 0.580518528100 = \mu_{\mathrm{Lewis}}
+\]
+with positive minimum slack $2.631 \times 10^{-15}$.
+
+\begin{theorem}[Behrend $4c$ Kernel Bracket, \texttt{c4c\_v62\_atanh\_beats\_lewis}]
+Purely inside the Lean~4 kernel (\texttt{log2Hi 7}, \texttt{log2Lo 7}),
+\[
+  \mu_{\mathrm{Lewis}} < \mu_{\mathrm{v62}}
+  \quad\text{and}\quad
+  8 \log_2^{\mathrm{hi},7}(1/\mu_{\mathrm{v62}})
+  < \left(\frac{2505331884318}{10^{12}}\right)^2
+  < 8 \log_2^{\mathrm{lo},7}(1/\mu_{\mathrm{Lewis}}).
+\]
+Hence $C_{4c} < \mathbf{2.505331884318}$, strictly improving Lewis's $2.505331884336507$
+(by $-1.94 \times 10^{-11}$) and Tao's live 4c leader $2.505331884734$ (by $-4.17 \times 10^{-10}$).
+\end{theorem}
+
+\section{Complete Tier-6 (\texorpdfstring{$32/32$}{32/32}) and Tier-5 (\texorpdfstring{$16/16$}{16/16}) Rankin Sweeps}
+
+For $k$-AP-free Rankin constructions of tier $n = \lceil \log_2 k \rceil$, the asymptotic constant
+satisfies
+\[
+  C_k^n = n^n 2^{n-1} \gamma_k \prod_{j=1}^{n-1} \log_2(1/\rho_{2^{j-1}}).
+\]
+
+\subsection{Complete \texorpdfstring{$32/32$}{32/32} Tier-6 Sweep (\texorpdfstring{$k = 44\dots 64$}{k = 44..64})}
+Warm-starting alternating linear programs from Zach Lewis's \texttt{tier-six-lifts} Stage-2
+$(U,L)$ bounds yields five strictly improved Stage-2 lifts passing unmodified
+\texttt{tier-six-lifts/verify.py::verify\_s2\_lift()} verbatim:
+
+\begin{table}[ht]
+\centering
+\caption{Five new Tier-6 Stage-2 lifts generating all $21$ new world records $C_{44}\dots C_{64}$ (32/32 Tier~6).}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Source $k$ & Coverage & $m$ & Words & $\rho_2$ (v62) & $\rho_2$ (Lewis) \\
+\midrule
+$44$ & $k = 44\dots 47$ & $7$ & $14{,}406$ & $28997/50400$   & $863/1500$ \\
+$48$ & $k = 48\dots 51$ & $7$ & $14{,}406$ & $6362/11025$    & $6059/10500$ \\
+$52$ & $k = 52\dots 55$ & $7$ & $14{,}406$ & $51047/88200$   & $6077/10500$ \\
+$56$ & $k = 56\dots 61$ & $7$ & $14{,}406$ & $2045401/3528000$ & $487/840$ \\
+$62$ & $k = 62\dots 64$ & $3$ & $324$      & $44887/75600$   & $4631/7800$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $k = 62$ certificate ($12$ orbit shifts $\times 27 = 324$ words) is verified completely inside
+the Lean~4 kernel (\code{tier6_k62_s2_lift_all324_certified}), and all $21$ resulting
+Tier-6 constants $C_{44}\dots C_{64}$ are certified via \texttt{log2Hi 5} in
+\code{tier6_all21_v62_records_beat_lewis}:
+$C_{44,45} < 17.332579$ ($17.332615$),
+$C_{46,47} < 16.634266$ ($16.634300$),
+$C_{48,49} < 16.296242$ ($16.296281$),
+$C_{50} < 15.645436$ ($15.645474$),
+$C_{51} < 15.618595$ ($15.618633$),
+$C_{52,53} < 15.604538$ ($15.604557$),
+$C_{54,55} < 15.589105$ ($15.589124$),
+$C_{56} < 15.578852$ ($15.578854$),
+$C_{57} < 15.307674$ ($15.307676$),
+$C_{58,59} < 14.931590$ ($14.931593$),
+$C_{60,61} < 14.928881$ ($14.928883$),
+$C_{62} < 14.816598$ ($14.816801$),
+$C_{63,64} < 14.696602$ ($14.696804$).
+
+\subsection{Complete \texorpdfstring{$16/16$}{16/16} Tier-5 Sweep and \texorpdfstring{$51/51$}{51/51} Consecutive Sweep (\texorpdfstring{$k = 14\dots 32$}{k = 14..32})}
+Module~3 (\texttt{CampaignV62.Tier4And5SweepRecords}) certifies \emph{entirely inside the Lean~4 kernel}:
+\begin{itemize}
+  \item \textbf{Five new Stage-2 $D_2$ ($m=5$) lifts} (\texttt{s2\_p5\_all5\_v62\_certified}, $3{,}125$ words):
+        using exact integer strict-cone functionals $\alpha_{u_5}$ over all $30$ proper nonempty
+        subsets $J \subset \mathbb{Z}/5\mathbb{Z}$ and general $4$-point $\Delta^3$-annihilating duals,
+        we obtain $\rho_2(14) = 18911/43200$, $\rho_2(17) = 1007/2240$, $\rho_2(18) = 317/700$,
+        $\rho_2(19) = 884/1925$, and $\rho_2(21) = 1241/2700$.
+  \item \textbf{Five new Stage-3 $D_4$ ($m=3$) lifts} (\texttt{s3\_d4m3\_all5\_v62\_certified}, $6{,}561$ words):
+        with exact polynomial divisibility $Q \mid w$ ($Q = \Delta^5$ for $k=14,15,16$ and
+        $Q = \Phi_2 \Delta^5$ for $k=20,21$), we obtain $\rho_4(14) = 1103/9000$,
+        $\rho_4(15) = 1129/9000$, $\rho_4(16) = 19/150$, $\rho_4(20) = 83/600$, and
+        $\rho_4(21) = 157/1125$ (also upgrading $k = 22, 23$).
+  \item \textbf{Stage-4 Octic Lifts at $k = 26, 27$} (\code{d8_mixed_k26_all12_certified},
+        \code{k26_octic_all2187_certified}, \code{k27_octic_all2187_certified}):
+        twelve exact integer $D_8$-mixed duals certify the cap $U_{\mathrm{mix}} = 81/5000$ already
+        at $k = 26$ ($+31.5\%$ over $1/81$). Using the exact $\Delta^9$ mod-$3$ residue recurrences
+        $p_{i+9} \equiv p_i - \mathrm{jump}_i \pmod 3$ ($r_{0,s}: [0,2,1]$, $r_{1,d}: [2,0,1]$,
+        $r_{2,d}: [1,2,0]$), we certify $\rho_8(26) = 127/10125 > 1/81$ ($5+5$ alternating
+        $10$-point Lagrange witnesses plus $27$ exact integer $\Delta^9$ duals on $r_{2,d}$) and
+        $\rho_8(27) = 1561/121500 > 1/81$ ($22$ Lagrange witnesses across all $2{,}187$ pairs,
+        upgrading $k = 28\dots 31$).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{All $19/19$ consecutive Tier-4 and Tier-5 world records $C_{14}\dots C_{32}$ certified in Lean~4 (\texttt{tier45\_all19\_consecutive\_records\_beat\_lewis}).}
+\small
+\begin{tabular}{@{}cccc|cccc@{}}
+\toprule
+$k$ ($n$) & v62 Bound & Lewis & Status & $k$ ($n$) & v62 Bound & Lewis & Status \\
+\midrule
+14 (4) & \textbf{6.000270}  & 6.036812  & NEW v62     & 24 (5) & \textbf{10.829166} & 10.832848 & v59 HELD \\
+15 (4) & \textbf{5.594211}  & 5.594619  & NEW v62     & 25 (5) & \textbf{10.637343} & 10.644904 & v59 HELD \\
+16 (4) & \textbf{5.333262}  & 5.334066  & NEW v62     & 26 (5) & \textbf{9.636037}  & 9.643014  & NEW v62 \\
+17 (5) & \textbf{12.502313} & 12.584409 & NEW v62     & 27 (5) & \textbf{9.472593}  & 9.489872  & NEW v62 \\
+18 (5) & \textbf{12.441680} & 12.456994 & NEW v62     & 28 (5) & \textbf{9.472593}  & 9.489872  & UPGRADE \\
+19 (5) & \textbf{12.075833} & 12.109147 & NEW v62     & 29 (5) & \textbf{9.333229}  & 9.349003  & UPGRADE \\
+20 (5) & \textbf{12.043298} & 12.056545 & NEW v62     & 30 (5) & \textbf{9.333229}  & 9.349000  & UPGRADE \\
+21 (5) & \textbf{11.778973} & 11.781818 & NEW v62     & 31 (5) & \textbf{9.280792}  & 9.292149  & UPGRADE \\
+22 (5) & \textbf{11.441178} & 11.448271 & UPGRADE     & 32 (5) & \textbf{9.079611}  & 9.098392  & v59 HELD \\
+23 (5) & \textbf{11.200368} & 11.209186 & UPGRADE     & \multicolumn{4}{c}{\emph{v62 closes $k=26$ ($16/16$ T5); $57/62$ w/ v60}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal Exact Paley Independence and 2D Corners (\texttt{Paley257AndCornersZ6})}
+
+\begin{theorem}[Universal Paley Independence to $p \le 257$, \texttt{paley\_97\_exact}--\texttt{paley\_257\_exact}]
+For every prime $p \equiv 1 \pmod 4$ with $97 \le p \le 257$, the maximum cardinality
+$r_{\mathrm{sq}}(\mathbb{Z}/p\mathbb{Z}) = \alpha(P_p)$ of a subset $S \subseteq \mathbb{Z}/p\mathbb{Z}$
+having no two distinct elements differing by a nonzero quadratic residue modulo $p$ equals:
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{15}{c}@{}}
+\toprule
+$p$ & 97 & 101 & 109 & 113 & 137 & 149 & 157 & 173 & 181 & 193 & 197 & 229 & 233 & 241 & 257 \\
+\midrule
+$\alpha(P_p)$ & 6 & 5 & 6 & 7 & 7 & 7 & 7 & 8 & 7 & 7 & 8 & 9 & 7 & 7 & 7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both explicit witnesses and universal upper bounds ($\forall S,\ \mathrm{SqDiffFree}\ p\ S \Rightarrow |S| \le \alpha$)
+are proved in Lean~4 via affine quadratic-residue normalization ($x \mapsto a(x - x_0) \bmod p$)
+and the structurally-recursive proved-sound verifier \texttt{noCliqueFuel\_sound}.
+Combined with Campaign~v59 ($p \le 89$), this covers all $25$ Paley primes $p \le 257$.
+\end{theorem}
+
+\begin{theorem}[Universal Exact 2D Corners in $\mathbb{Z}/6\mathbb{Z}$, \texttt{corners2D\_Z6\_exact\_15}]
+Let $c_2(\mathbb{Z}/N\mathbb{Z})$ denote the maximum size of $A \subseteq (\mathbb{Z}/N\mathbb{Z})^2$
+avoiding all nontrivial corners $\{(x,y), (x+d,y), (x,y+d)\}$ ($1 \le d < N$). Then:
+\begin{enumerate}
+  \item $c_2(\mathbb{Z}/6\mathbb{Z}) = 15$ (explicit $15$-point witness plus universal proof
+        $\forall A,\ \mathrm{CornerFree2D}\ 6\ A \Rightarrow |A| \le 15$ via translation/rotation
+        reduction to $9$ canonical max-row masks and a proved-sound $1{,}997$-node pure-kernel search);
+  \item $c_2(\mathbb{Z}/7\mathbb{Z}) \ge 20$ (\texttt{corners2D\_Z7\_lower\_20}).
+\end{enumerate}
+\end{theorem}
+
+\section{Unconditional All-\texorpdfstring{$N$}{N} Structural Kernels (Modules 5--7)}
+
+Modules~5, 6, and~7 formalize reusable unconditional algebraic and analytic inequalities over
+arbitrary finite grids and $\mathbb{F}_2^n$ with zero Mathlib dependencies:
+
+\begin{theorem}[Unconditional 3D Box-Norm $\square^3$ Control, \texttt{trilinear3Sum\_pow8\_le\_box3}]
+For every $N \in \mathbb{N}$, every $F : \mathbb{N}^3 \to \mathbb{Z}$, and all $1$-bounded face
+weights $u, v, w$ ($u^2, v^2, w^2 \le 1$), the trilinear 3D corner sum
+$S = \sum_{x,y,z < N} F(x,y,z)\, u(y,z)\, v(x,z)\, w(x,y)$ satisfies
+\[
+  S^8 \le N^{18} \sum_{x_0,x_1,y_0,y_1,z_0,z_1 < N} \prod_{\varepsilon \in \{0,1\}^3} F(x_{\varepsilon_1}, y_{\varepsilon_2}, z_{\varepsilon_3}).
+\]
+Moreover, if $A \subseteq \mathbb{Z}/N\mathbb{Z}$ is $4$-AP-free, then
+$\{(x,y,z) \in (\mathbb{Z}/N\mathbb{Z})^3 : x + 2y + 3z \in A\}$ is $3$D-corner-free
+(\texttt{corners3D\_lift\_from\_4APFree}).
+\end{theorem}
+
+\begin{theorem}[$\mathbb{F}_2^n$ Croot--Sisask, Chang, and $U^3$ Core, Module~6]
+For every dimension $n \in \mathbb{N}$, integer $m \ge 1$, and function $f : \mathbb{N} \to \mathbb{Z}$:
+\begin{enumerate}
+  \item Exact Walsh orthogonality (\code{walsh_ortho_sum}) and Parseval's identity (\code{parseval_f2});
+  \item Exact Croot--Sisask $L^{2m}$ spectral energy identity:
+        $2^n \sum_{x < 2^n} (f^{*m}(x))^2 = \sum_{r < 2^n} \widehat{f}(r)^{2m}$
+        (\code{croot_sisask_L2m_energy_identity});
+  \item Chang dissociated-set Cauchy--Schwarz bound:
+        $(\sum_{r \in \Lambda} \sigma(r)\widehat{f}(r))^2 \le 2^n |\Lambda| \sum_x f(x)^2$
+        (\code{chang_spectral_cauchy_schwarz});
+  \item $U^3$ derivative spectral identity $2^n \|f\|_{U^3}^8 = \sum_{h,r} \widehat{\Delta_h f}(r)^4 \ge 0$
+        and exact quadratic-phase invariance (\code{gowersU3F2_mul_quad_phase}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Higher-Order $U^4$, Composite Torsion, Saturation, and SOS, Module~7]
+Unconditionally over all integers and finite domains:
+\begin{enumerate}
+  \item Cubic depolarization $\Delta_{h_1}\Delta_{h_2}\Delta_{h_3}(ax^3+bx^2+cx+d) = 6ah_1h_2h_3$
+        and $\Delta^4 = 0$ (\code{cubic_diff3_exact}, \code{cubic_diff4_eq_zero}), plus
+        $U^4$ non-negativity (\code{gowersU4F2_nonneg});
+  \item Coset-fiber pigeonhole transfer (\code{fiber_pigeonhole_card_le}) with exact $3$-AP
+        preservation in $\mathbb{Z}/9\mathbb{Z}$ and $4$-AP preservation in $\mathbb{Z}/(4m)\mathbb{Z}$;
+  \item Saturated $3$-AP-free sets satisfy $N \le |A| + 3|A|^2$ (\code{saturation_3AP_lower_bound}),
+        and odd / upper-half Cameron--Erd\H{o}s families are strictly sum-free;
+  \item Universal $3\times 3$ SOS4 and $4\times 4$ degree-$6$ SOS6 moment-matrix PSD factorizations
+        for every $M \ge 1$ (\code{cyclic_sos_moment_matrix_psd}, \code{cyclic_sos6_4orbit_psd}).
+\end{enumerate}
+\end{theorem}
+
+\section{Independent Verification and AI-Assistance Disclosure}
+
+Every Lean~4 proof was compiled with \texttt{leanprover/lean4:v4.36.0}, re-checked with
+\texttt{lake env leanchecker --fresh CampaignV62}, audited via \texttt{VerifyAxioms.lean}
+strictly inside \texttt{[propext, Classical.choice, Quot.sound]}, and paired with the standalone
+AST-audited zero-float oracle \texttt{scripts/verify\_v62.py} (including a live negative
+\texttt{sorry} tamper rejection test).
+
+\medskip
+\noindent\textbf{AI-Assistance Disclosure.}
+Certificate optimization, Lean~4 proof authoring, verification scripting, and manuscript drafting
+were conducted with AI-assisted mathematical software under the author's direction; all formal
+claims rest solely on independent kernel verification by Lean~4.36.0 and exact rational
+verification scripts.
+
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A.~Behrend, \emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{32} (1946), 331--332.
+
+\bibitem{Elkin2011}
+M.~Elkin, \emph{An improved construction of progression-free sets},
+Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+
+\bibitem{GreenWolf2010}
+B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction},
+in \emph{Additive Number Theory}, Springer, 2010, pp.~141--144.
+
+\bibitem{KelleyMeka2023}
+Z.~Kelley and R.~Meka, \emph{Strong bounds for $3$-progressions},
+Proc.\ 64th IEEE FOCS (2023), 933--973.
+
+\bibitem{Lewis2026}
+Z.~Lewis, \emph{\texttt{two-regime-tower}, \texttt{tower-interpolation}, \texttt{higher-k-lifts},
+and \texttt{tier-six-lifts}}, GitHub repositories, 2026,
+\url{https://github.com/ZachL111}.
+
+\bibitem{Rankin1961}
+R.~A.~Rankin, \emph{Sets of integers containing not more than a given number of terms in arithmetical progression},
+Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961), 332--344.
+
+\bibitem{TaoErdos142}
+T.~Tao et al., \emph{Erd\H{o}s Problem \#142 Collaborative Repository},
+GitHub, \url{https://github.com/teorth/erdos-142}.
+\end{thebibliography}
+
+\end{document}

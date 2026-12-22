@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, exact certificates, or preprint, please cite it as below."
+title: "Erdős Problem #142 — Battlespace Campaign v62.0: Behrend 4c Reclamation, Complete Tier-5 and Tier-6 Rankin Sweeps (51/51 Consecutive k = 14..64), Universal Paley Independence to p <= 257, Exact 2D Corners c_2(Z/6Z) = 15, and Unconditional Zero-Mathlib Box-Norm, Croot-Sisask, Chang, U^3/U^4, and SOS Kernels"
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-battlespace-campaign-v62"
+url: "https://0thernes.art"
+license: "Apache-2.0"
+version: "1.0.0"
+date-released: "2026-12-22"
+keywords:
+  - "Erdos Problem 142"
+  - "Szemeredi theorem"
+  - "Behrend construction"
+  - "Rankin lower bounds"
+  - "Paley graphs"
+  - "corners theorem"
+  - "Gowers uniformity norms"
+  - "Lean 4"
+  - "formal verification"
