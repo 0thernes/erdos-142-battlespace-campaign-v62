@@ -3,7 +3,7 @@
 ## Prerequisites
 - Lean 4 toolchain `leanprover/lean4:v4.36.0` (installed automatically via `elan` from `lean-toolchain`; **zero Mathlib download required!**)
 - Python 3.10+ (standard library only — zero third-party packages required for `scripts/verify_v62.py`)
-- Optional: `tectonic` to rebuild `paper/main.pdf` from `paper/main.tex`
+- The [archived PDF](dist/Donahue_2026_erdos142_battlespace_campaign_v62.pdf) is in `dist/`. To produce a local `paper/main.pdf`, run `tectonic paper/main.tex` from the repository root.
 
 ## Step-by-Step Verification
 

@@ -49,7 +49,7 @@
 | `CampaignV62/CrootSisaskChangAndU3Bilinear.lean` | All-$n$ $\mathbb{F}_2^n$ Walsh, Croot–Sisask $L^{2m}$, Chang, $U^3$ | `croot_sisask_L2m_energy_identity`, `chang_spectral_cauchy_schwarz`, `gowersU3F2_mul_quad_phase` |
 | `CampaignV62/HigherOrderU4CompositeAndSOS.lean` | Cubic $\Delta^3/\Delta^4$, $U^4$, coset transfer, saturation, SOS4/SOS6 | `cubic_diff3_exact`, `gowersU4F2_nonneg`, `fiber_pigeonhole_card_le`, `saturation_3AP_lower_bound`, `cyclic_sos6_4orbit_psd` |
 
-See [`CLAIMS.md`](CLAIMS.md), [`LIMITATIONS.md`](LIMITATIONS.md), [`STATEMENT_FIDELITY.md`](STATEMENT_FIDELITY.md), [`REPLICATION.md`](REPLICATION.md), and [`paper/main.pdf`](paper/main.pdf) for full details and honest scope boundaries.
+See [`CLAIMS.md`](CLAIMS.md), [`LIMITATIONS.md`](LIMITATIONS.md), [`STATEMENT_FIDELITY.md`](STATEMENT_FIDELITY.md), [`REPLICATION.md`](REPLICATION.md), and [the published paper](dist/Donahue_2026_erdos142_battlespace_campaign_v62.pdf) for full details and honest scope boundaries.
 
 
 ### Positioning Alongside Campaigns v59, v60, and v61
